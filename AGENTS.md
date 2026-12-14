@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The product catalogue (names, prices, categories) lives in `src/lib/products.ts`; pages and the order server function both read it. Why: one source of truth, and order totals are recomputed on the server from it.
+- Cart and wishlist state lives in `ShopProvider` (`src/lib/shop-store.tsx`), saved in browser storage and loaded after hydration. Why: avoids SSR mismatches.
+- Orders are saved by `placeOrder` in `src/lib/orders.functions.ts` (admin client, `orders` table has no visitor access) and then emailed with `notifyOwner`. Why: visitors must never read orders.
+- Shop pages wrap content in `SiteShell`; the WhatsApp number is set once in `src/lib/config.ts`. Why: header, footer and contact button stay consistent.
